@@ -1,0 +1,46 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Compilar Sequencia",
+            "type": "shell",
+            "command": "g++",
+            "args": [
+                "-g",
+                "-o",
+                "test_seq",
+                // ADICIONADO O CAMINHO DA PASTA AQUI
+                "Pratica_sequencia/TestSequence.cpp",
+                "Pratica_sequencia/ListSequence.cpp",
+                "-std=c++11"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "detail": "Compila o TestSequence.cpp e ListSequence.cpp em test_seq"
+        },
+        {
+            "label": "Compilar Conjunto",
+            "type": "shell",
+            "command": "g++",
+            "args": [
+                "-g",
+                "-o",
+                "test_set",
+                 // ADICIONADO O CAMINHO DA PASTA AQUI
+                "Pratica_sequencia/TestSet.cpp",
+                "Pratica_sequencia/ArraySet.cpp",
+                "-std=c++11"
+            ],
+            "group": "build",
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "detail": "Compila o TestSet.cpp e ArraySet.cpp em test_set"
+        }
+    ]
+}
