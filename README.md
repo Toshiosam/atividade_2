@@ -2,8 +2,8 @@
 
 Este repositório contém a implementação de dois Tipos Abstratos de Dados (TADs) fundamentais, como parte da disciplina de Estruturas de Dados Básicas I (IMD0029).
 
-* **TAD Sequência:** Implementado com **Lista Encadeada** (`ListSequence`). [cite_start]Permite uma coleção ordenada de elementos, com duplicatas. [cite: 901]
-* **TAD Conjunto:** Implementado com **Array** (`ArraySet`). [cite_start]Permite uma coleção de elementos únicos, sem duplicatas. [cite: 315, 317, 319-322]
+* **TAD Sequência:** Implementado com **Lista Encadeada** (`ListSequence`). Permite uma coleção ordenada de elementos, com duplicatas. 
+* **TAD Conjunto:** Implementado com **Array** (`ArraySet`). Permite uma coleção de elementos únicos, sem duplicatas. 
 
 ## Como Compilar e Executar
 
@@ -43,58 +43,58 @@ Abaixo está a descrição dos principais métodos públicos implementados para 
 
 ### TAD Sequência (`Sequence`)
 
-[cite_start]Implementação baseada em lista encadeada. [cite: 901, 909-915]
+Implementação baseada em lista encadeada. 
 
 * `void insert(int i, std::string element)`
-    * **O que faz:** Insere um `element` na posição `i` da sequência. Se `i=1`, insere no início. [cite_start]Se `i=3`, insere na terceira posição. [cite: 919]
-    * **Implementação:** A função navega pela lista até o nó de posição `i-1` e ajusta os ponteiros para incluir o novo nó. [cite_start]É uma operação $O(n)$. [cite: 1045, 1055, 1063]
+    * **O que faz:** Insere um `element` na posição `i` da sequência. Se `i=1`, insere no início. Se `i=3`, insere na terceira posição. 
+    * **Implementação:** A função navega pela lista até o nó de posição `i-1` e ajusta os ponteiros para incluir o novo nó. É uma operação $O(n)$. 
 
 * `void insertBegin(std::string element)`
-    * [cite_start]**O que faz:** Adiciona um elemento no início da sequência. [cite: 921]
-    * **Implementação:** Cria um novo nó e faz ele apontar para o antigo `first`. O novo nó se torna o `first`. [cite_start]É uma operação $O(1)$. [cite: 1083-1114]
+  **O que faz:** Adiciona um elemento no início da sequência. 
+    * **Implementação:** Cria um novo nó e faz ele apontar para o antigo `first`. O novo nó se torna o `first`. É uma operação $O(1)$. 
 
 * `void insertEnd(std::string element)`
-    * [cite_start]**O que faz:** Adiciona um elemento no final da sequência. [cite: 923]
-    * **Implementação:** Navega pela lista até encontrar o último nó (cujo `next` é `NULL`) e aponta o `next` dele para o novo nó. [cite_start]É uma operação $O(n)$. [cite: 1007-1018]
+    * **O que faz:** Adiciona um elemento no final da sequência. 
+    * **Implementação:** Navega pela lista até encontrar o último nó (cujo `next` é `NULL`) e aponta o `next` dele para o novo nó. É uma operação $O(n)$. 
 
 * `std::string remove(int i)`
-    * [cite_start]**O que faz:** Remove o elemento na posição `i` e retorna seu valor. [cite: 925]
-    * **Implementação:** Navega até o nó `i-1` (chamado `prev`), faz `prev->next` apontar para `prev->next->next` (pulando o nó `i`), e deleta o nó `i`. [cite_start]É uma operação $O(n)$. [cite: 1146-1185]
+    * **O que faz:** Remove o elemento na posição `i` e retorna seu valor. 
+    * **Implementação:** Navega até o nó `i-1` (chamado `prev`), faz `prev->next` apontar para `prev->next->next` (pulando o nó `i`), e deleta o nó `i`. É uma operação $O(n)$. 
 
 * `std::string removeBegin()` / `std::string removeEnd()`
-    * [cite_start]**O que faz:** Removem o primeiro ou o último elemento, respectivamente, e retornam seu valor. [cite: 927, 929]
+  **O que faz:** Removem o primeiro ou o último elemento, respectivamente, e retornam seu valor. 
     * **Implementação:** `removeBegin` é $O(1)$, `removeEnd` é $O(n)$.
 
 * `std::string get(int i)`
-    * [cite_start]**O que faz:** Retorna o valor do elemento na posição `i` sem removê-lo. [cite: 917, 1223]
+  **O que faz:** Retorna o valor do elemento na posição `i` sem removê-lo. 
     * **Implementação:** Navega até o nó `i` e retorna seu valor. É $O(n)$.
 
 * `int getQuantity()` / `bool isEmpty()`
-    * [cite_start]**O que faz:** Retornam a quantidade de elementos ou `true` se a lista estiver vazia. [cite: 933, 931]
+  **O que faz:** Retornam a quantidade de elementos ou `true` se a lista estiver vazia. 
     * **Implementação:** Acessam o atributo `quantity`. São $O(1)$.
 
 ---
 
 ### TAD Conjunto (`ArraySet`)
 
-Implementação baseada em array. [cite_start]Não permite elementos duplicados. [cite: 315, 317, 319-322]
+Implementação baseada em array. Não permite elementos duplicados. 
 
 * `bool add(std::string s)`
-    * **O que faz:** Adiciona o elemento `s` ao conjunto. [cite_start]Retorna `true` se a inserção foi bem-sucedida, ou `false` se o elemento já existia no conjunto. [cite: 326, 327]
-    * [cite_start]**Implementação:** Primeiro, chama `contains(s)` ($O(n)$) para verificar duplicatas. [cite: 462] [cite_start]Se não for duplicado, adiciona o elemento na primeira posição livre do array (`array[quantity]`) e incrementa `quantity` [cite: 462, 480-496]. A adição em si é $O(1)$.
+    * **O que faz:** Adiciona o elemento `s` ao conjunto. Retorna `true` se a inserção foi bem-sucedida, ou `false` se o elemento já existia no conjunto. 
+  **Implementação:** Primeiro, chama `contains(s)` ($O(n)$) para verificar duplicatas. Se não for duplicado, adiciona o elemento na primeira posição livre do array (`array[quantity]`) e incrementa `quantity` . A adição em si é $O(1)$.
 
 * `bool remove(std::string s)`
-    * **O que faz:** Remove o elemento `s` do conjunto. [cite_start]Retorna `true` se removeu, ou `false` se `s` não foi encontrado. [cite: 336, 339]
-    * [cite_start]**Implementação:** Utiliza a **estratégia de remoção eficiente**. [cite: 669] Primeiro, localiza o índice `i` do elemento `s` ($O(n)$). [cite_start]Em vez de deslocar todos os elementos seguintes, ele copia o *último* elemento do array para a posição `i` [cite: 687-713] [cite_start]e decrementa `quantity` [cite: 714-723]. Isso torna a remoção uma operação $O(1)$ (após a busca).
+    * **O que faz:** Remove o elemento `s` do conjunto. Retorna `true` se removeu, ou `false` se `s` não foi encontrado. 
+  **Implementação:** Utiliza a **estratégia de remoção eficiente**. Primeiro, localiza o índice `i` do elemento `s` ($O(n)$). Em vez de deslocar todos os elementos seguintes, ele copia o *último* elemento do array para a posição `i` e decrementa `quantity` . Isso torna a remoção uma operação $O(1)$ (após a busca).
 
 * `bool contains(std::string s)`
-    * [cite_start]**O que faz:** Verifica se `s` está contido no conjunto. [cite: 330, 331]
-    * [cite_start]**Implementação:** Realiza uma busca linear no array, do índice 0 até `quantity-1`. [cite: 448-458] [cite_start]É uma operação $O(n)$. [cite: 449]
+  **O que faz:** Verifica se `s` está contido no conjunto. 
+  **Implementação:** Realiza uma busca linear no array, do índice 0 até `quantity-1`. É uma operação $O(n)$. 
 
 * `int size()` / `bool isEmpty()`
-    * [cite_start]**O que faz:** Retornam o número de elementos (`quantity`) [cite: 340, 341] [cite_start]ou `true` se o conjunto estiver vazio. [cite: 332, 333]
-    * [cite_start]**Implementação:** Acessam o atributo `quantity`[cite: 436, 437]. [cite_start]São $O(1)$. [cite: 432]
+  **O que faz:** Retornam o número de elementos (`quantity`) [cite: 340, 341] [cite_start]ou `true` se o conjunto estiver vazio. 
+  **Implementação:** Acessam o atributo `quantity`São $O(1)$. 
 
 * `void clear()`
-    * [cite_start]**O que faz:** Esvazia o conjunto. [cite: 328, 329]
+  **O que faz:** Esvazia o conjunto. 
     * **Implementação:** Apenas define `quantity = 0`. Os dados antigos no array serão sobrescritos por futuros `add`. É $O(1)$.
